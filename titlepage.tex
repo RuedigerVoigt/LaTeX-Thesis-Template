@@ -10,20 +10,25 @@
 % So instead of just writing \maketitle, I suppress that behavior
 % by using the following line:
 {\let\newpage\relax\maketitle}
-\ \\
-\vfill % fill vertical space and push the paragraph below 
+\vfill % fill vertical space and push the paragraphs below
 % down the page
 %
-\ \\
+% Use \\ only to break lines within a paragraph. For space
+% between paragraphs, end the paragraph with an empty line
+% and add \medskip (or \vspace{...}). A \\ at the end of a
+% paragraph, or "\ \\" as an empty line, produces
+% "Underfull \hbox" warnings.
+%
 % who wrote this thesis? ...
 \foreignlanguage{ngerman}{Rüdiger Voigt, M.A.}\\
 Student-ID\\
 Address\\
 Mail / Phone\\
-\url{https://www.ruediger-voigt.eu/}\\
-\ \\
+\url{https://www.ruediger-voigt.eu/}
+
+\medskip
 % Who is the advisor? ...
 Advisor: \foreignlanguage{ngerman}{Professor Dr. X}\\
 Chair of \dots\\
-University of Cologne\\
+University of Cologne
 \end{titlepage}
