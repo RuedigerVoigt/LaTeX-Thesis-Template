@@ -1,4 +1,9 @@
 % !TEX encoding = UTF-8 Unicode
+% Create a PDF/A-2b file, which many universities require
+% for submission. \DocumentMetadata has to come before
+% \documentclass. It also adds the PDF/A metadata, the
+% color profile and the title and author from \hypersetup.
+\DocumentMetadata{pdfstandard=a-2b}
 \documentclass[11pt, oneside]{book}
 % * The documentclass book is a good choice for thesis. For
 %   a short text like a course homework the documentclass
