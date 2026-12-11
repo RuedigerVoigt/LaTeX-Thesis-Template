@@ -156,6 +156,26 @@ sorting = nyt % how to sort the bibliography
 % before release the package should be removed.
 \usepackage{showidx}
 
+% showidx's \index only shows the margin note and clashes
+% with hyperref, so nothing reaches the index. Restore the
+% normal \index and add the margin note to it. This does
+% nothing once showidx is removed.
+\makeatletter
+\@ifpackageloaded{showidx}{%
+  \def\index{\@bsphack\begingroup\@sanitize\@wrindex}%
+  \AtBeginDocument{%
+    \let\thesis@wrindex\@wrindex
+    \def\@wrindex#1{\@showidx{#1}\thesis@wrindex{#1}}}%
+}{}
+\makeatother
+
+
+% Add the list of figures and the list of tables to the
+% table of contents. The contents page itself is left out,
+% the bibliography is added by biblatex (heading=bibintoc)
+% and the index by hand before \printindex.
+\usepackage[nottoc,notbib,notindex]{tocbibind}
+
 
 % In case we want to show computer code, listings can
 % format code in multiple languages.
@@ -216,6 +236,11 @@ pdfsubject = {doctoral thesis}
 \chapter{Proof of the Main Result}
 
 \backmatter
+% Add the index to the table of contents. The page
+% break first makes the entry point to the index page.
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\indexname}
 \printindex
 
 % print the bibliography here

@@ -2,7 +2,7 @@
 :: the document
 
 pdflatex thesis.tex
-makeindex thesis.tex
+makeindex thesis
 :: note: the following call to biber is without file ending!
 biber thesis
 makeglossaries thesis
