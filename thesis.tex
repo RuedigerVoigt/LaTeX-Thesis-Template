@@ -110,7 +110,9 @@
 % * You always need amsmath and amssymb.
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage{cancel} % allows to strike out terms
+% cancel strikes out terms in formulas. The template
+% doesn't use it: remove it if you don't need it.
+\usepackage{cancel}
 \usepackage{mathtools}
 
 % TABLES
@@ -156,7 +158,9 @@ tablename=Tab.]{caption}
 \usepackage{float}
 
 
-% Used in this template to generate sample texts.
+% Demo only: generates the sample texts of this template.
+% Remove it together with the \Blindtext commands in
+% analysis.tex and conclusion.tex.
 \usepackage{blindtext}
 
 
@@ -280,6 +284,8 @@ pdfsubject = {doctoral thesis}
 \appendix
 % Chapters (...) get letters instead of numbers.
 \chapter{Proof of the Main Result}
+
+The appendix holds material that supports the main text but would interrupt it, such as long proofs, questionnaires or additional tables.
 
 \backmatter
 \printglossary
