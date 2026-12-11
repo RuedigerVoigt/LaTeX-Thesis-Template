@@ -271,10 +271,19 @@ pdfsubject = {doctoral thesis}
 \begin{document}
 
 
+% The title page and the statement are both page 1, like the
+% first page of chapter 1. hyperref names its link target
+% for each page after the page number, so links to page 1
+% (in the index, glossary and acronym list) would jump to
+% the title page. Give these two pages no link target. Turn
+% it back on after \frontmatter, which in the final version
+% adds a blank page that needs none either.
+\hypersetup{pageanchor=false}
 \input{titlepage}
 % include instead of input inserts a pagebreak.
 \include{statement}
 \frontmatter
+\hypersetup{pageanchor=true}
 \tableofcontents
 \listoffigures
 \listoftables
