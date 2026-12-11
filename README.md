@@ -20,7 +20,7 @@ A LaTeX template for doctoral and master's theses based on the `book` documentcl
 
 - A LaTeX distribution such as [TeX Live](https://tug.org/texlive/) or [MiKTeX](https://miktex.org/)
 - `biber` (ships with these distributions)
-- `makeindex` and `makeglossaries` (ships with these distributions)
+- `makeindex` and `makeglossaries-lite` (ships with these distributions). `imakeidx` runs `makeindex` during the pdfLaTeX run, which the default settings of both distributions allow.
 
 ## How to Build
 
@@ -38,7 +38,7 @@ compile.bat
 bash compile.sh
 ```
 
-This runs the full pipeline: `pdflatex` &rarr; `makeindex` &rarr; `biber` &rarr; `makeglossaries` &rarr; `pdflatex` (twice). Output: `thesis.pdf`.
+This runs the full pipeline: `pdflatex` &rarr; `biber` &rarr; `makeglossaries-lite` &rarr; `pdflatex` (twice). Output: `thesis.pdf`, a PDF/A-2b file.
 
 ## File Structure
 
@@ -58,11 +58,22 @@ This runs the full pipeline: `pdflatex` &rarr; `makeindex` &rarr; `biber` &rarr;
 
 ## Draft vs. Production
 
-The preamble in `thesis.tex` has section marked with the comments `START: CHANGE BEFORE PRODUCTION` and `END: CHANGE BEFORE PRODUCTION`. Before final submission:
+One switch at the top of `thesis.tex` selects the version:
 
-1. Remove `oneside` from `\documentclass` options and switch `geometry` margins from `left/right` to `inner/outer`.
-2. Remove the `background` package (disables the draft watermark and timestamp).
-3. Remove the `showidx` package (disables index entries shown in the page margin).
+```latex
+\thesisdrafttrue    % draft
+\thesisdraftfalse   % final version for submission
+```
+
+| | Draft | Final version |
+|---|---|---|
+| Layout | one-sided | two-sided, chapters start on a right page |
+| Margins | left 2.5 cm, right 6 cm for handwritten notes | inner 3 cm, outer 2.5 cm |
+| Watermark | "DRAFT" and build time on every page | none |
+| Title page date | "DRAFT VERSION" and date | date |
+| Index entries | shown in the margin | not shown |
+
+The final margins are placeholders: check them against the rules of your university.
 
 ## License
 

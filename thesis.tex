@@ -4,20 +4,34 @@
 % \documentclass. It also adds the PDF/A metadata, the
 % color profile and the title and author from \hypersetup.
 \DocumentMetadata{pdfstandard=a-2b}
-\documentclass[11pt, oneside]{book}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% DRAFT OR FINAL VERSION
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \thesisdrafttrue  - draft: one-sided, wide right margin
+%                     for handwritten notes, "DRAFT" and a
+%                     timestamp on every page and on the
+%                     title page, index entries in the margin
+% \thesisdraftfalse - final version for submission:
+%                     two-sided, no draft marks
+% Search for \ifthesisdraft to see every setting it switches.
+\newif\ifthesisdraft
+\thesisdrafttrue
+
 % * The documentclass book is a good choice for thesis. For
 %   a short text like a course homework the documentclass
 %   article would be more suitable.
-% * The fontsize specified here is the base text font size 
+% * The fontsize specified here is the base text font size
 %   for the document. Headings, footnotes, and other text
 %   are automatically scaled relative to that. Typically the
 %   documentclass sets a maximum.
-% * The option oneside avoids empty pages in drafts, but 
-%   should be removed in production: Readers expect chapters
-%   to start at the right side. / ... => Do NOT forget
-%   to turn on the options inner/outer for geometry after
-%   removing oneside!
-% 
+% * The draft is one-sided to avoid empty pages. The final
+%   version is two-sided, so chapters start on a right page.
+\ifthesisdraft
+  \documentclass[11pt, oneside]{book}
+\else
+  \documentclass[11pt]{book}
+\fi
 
 % check if the editor's file encoding is set accordingly:
 \usepackage[utf8]{inputenc}
@@ -40,40 +54,41 @@
 \babelhyphenation[ngerman]{}
 
 
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% START: CHANGE BEFORE PRODUCTION
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% Change left/right to inner/outer once you turn of
-% the oneside option!
-\usepackage[a4paper,
-left = 2.5cm,
-right = 6cm, % more space for handwritten notes
-top=2.5cm,
-bottom=2.5cm]{geometry}
+% PAGE LAYOUT
+\ifthesisdraft
+  % Wide right margin for handwritten notes. The index
+  % entries shown in the draft use part of it.
+  \usepackage[a4paper,
+  left=2.5cm,
+  right=6cm,
+  top=2.5cm,
+  bottom=2.5cm,
+  marginparwidth=3cm,
+  marginparsep=3mm]{geometry}
+\else
+  % PLACEHOLDERS: check these margins against the rules
+  % of your university. inner is the side of the binding.
+  \usepackage[a4paper,
+  inner=3cm,
+  outer=2.5cm,
+  top=2.5cm,
+  bottom=2.5cm]{geometry}
+\fi
 
 % more options to print out time
 % BEWARE: it is datetime2 not datetime, which is outdated.
 % provides the \DTMnow command
 \usepackage[showzone=False]{datetime2}
 
-\usepackage{background}
-\backgroundsetup{
-	position=current page.west,
-	angle=90,
-	vshift=-10mm,
-	color=gray,
-	opacity=1,
-	scale=1,
-	contents={\emph{DRAFT \DTMnow}}
-}
-
-% showidx has to be turned off, too.
-% It had to be loaded after makeidx, so see below.
-
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% END: CHANGE BEFORE PRODUCTION
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Draft watermark: "DRAFT" and the time of the build along
+% the left edge of every page.
+\ifthesisdraft
+  \AddToHook{shipout/background}{%
+    \put(8.7mm,-0.5\paperheight){%
+      \rotatebox{90}{\makebox[0pt]{%
+        \normalfont\normalsize\itshape\color{gray}%
+        DRAFT \DTMnow}}}}
+\fi
 
 
 \usepackage{parskip}
@@ -152,34 +167,49 @@ sorting = nyt % how to sort the bibliography
 \addbibresource{example-literature.bib}
 
 
-% INDEX
-\usepackage{makeidx}
-\makeindex
-
-% To show index entries on the page margin use the 
-% showidx package. In a draft this is helpful, but 
-% before release the package should be removed.
-\usepackage{showidx}
-
-% showidx's \index only shows the margin note and clashes
-% with hyperref, so nothing reaches the index. Restore the
-% normal \index and add the margin note to it. This does
-% nothing once showidx is removed.
-\makeatletter
-\@ifpackageloaded{showidx}{%
-  \def\index{\@bsphack\begingroup\@sanitize\@wrindex}%
-  \AtBeginDocument{%
-    \let\thesis@wrindex\@wrindex
-    \def\@wrindex#1{\@showidx{#1}\thesis@wrindex{#1}}}%
-}{}
-\makeatother
-
-
 % Add the list of figures and the list of tables to the
 % table of contents. The contents page itself is left out,
 % the bibliography is added by biblatex (heading=bibintoc)
-% and the index by hand before \printindex.
+% and the index by imakeidx (intoc).
+% * tocbibind has to be loaded before imakeidx, or its
+%   index layout replaces the one of imakeidx.
 \usepackage[nottoc,notbib,notindex]{tocbibind}
+
+% INDEX
+% * imakeidx runs makeindex by itself during the pdfLaTeX
+%   run, so the build scripts need no makeindex step.
+% * intoc adds the index to the table of contents.
+\usepackage{imakeidx}
+\makeindex[intoc]
+
+% In the draft, show each index entry in the margin next to
+% the line where \index{} is used.
+% * \marginpar keeps notes on the same line apart, but it is
+%   not allowed in floats, footnotes, minipages and table
+%   cells. LaTeX sets all of these up with
+%   \@arrayparboxrestore, so mark them there and use
+%   \marginnote in them.
+% * \ifthesis@inbox is defined outside \ifthesisdraft, so
+%   TeX can match its \else and \fi in the final version too.
+\makeatletter
+\newif\ifthesis@inbox
+\ifthesisdraft
+  \usepackage{marginnote}
+  \g@addto@macro\@arrayparboxrestore{\thesis@inboxtrue}
+  \newcommand\thesis@indexnote[1]{%
+    \ifinner\thesis@inboxtrue\fi
+    \ifthesis@inbox
+      \marginnote{\footnotesize\raggedright #1}%
+    \else
+      \marginpar{\footnotesize\raggedright #1}%
+    \fi}
+  % Show the entry without the |... part that hyperref adds.
+  \def\thesis@beforebar#1|#2\@nil{#1}
+  % imakeidx calls this after writing each index entry.
+  \renewcommand\imki@showidxentry[2]{%
+    \thesis@indexnote{\thesis@beforebar#2|\@nil}}
+\fi
+\makeatother
 
 
 % In case we want to show computer code, listings can
@@ -220,7 +250,7 @@ pdfsubject = {doctoral thesis}
 % A good way to keep track of the version.
 \title{A Thesis Template written in \LaTeX}
 \author{\foreignlanguage{ngerman}{Rüdiger Voigt, M.A.}}
-\date{DRAFT VERSION \today}
+\date{\ifthesisdraft DRAFT VERSION \fi\today}
 
 \begin{document}
 
@@ -253,12 +283,6 @@ pdfsubject = {doctoral thesis}
 
 \backmatter
 \printglossary
-
-% Add the index to the table of contents. The page
-% break first makes the entry point to the index page.
-\cleardoublepage
-\phantomsection
-\addcontentsline{toc}{chapter}{\indexname}
 \printindex
 
 % print the bibliography here
