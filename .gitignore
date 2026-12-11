@@ -1,0 +1,37 @@
+# Build files of pdfLaTeX, biber, imakeidx and glossaries.
+# thesis.pdf is tracked on purpose: update it after major
+# changes. Don't ignore *.pdf, the figures include PDFs.
+
+# pdfLaTeX and hyperref
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+
+# biber / biblatex
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+
+# index (imakeidx runs makeindex)
+*.idx
+*.ilg
+*.ind
+
+# glossaries (acronyms and glossary)
+*.acn
+*.acr
+*.alg
+*.glo
+*.gls
+*.glg
+*.ist
+
+# editors
+*.synctex.gz
+*.synctex(busy)
+*.fdb_latexmk
+*.fls
