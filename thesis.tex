@@ -199,6 +199,16 @@ pdfauthor = {Rüdiger Voigt},
 pdfsubject = {doctoral thesis}
 }
 
+% GLOSSARY AND ACRONYMS
+% * glossaries has to be loaded after hyperref.
+% * Only terms and acronyms used with \gls{} appear
+%   in the lists.
+% * The option toc adds both lists to the table of contents.
+\usepackage[acronym,toc]{glossaries}
+\makeglossaries
+\input{glossary}
+\input{acronyms}
+
 
 % The command \today is changed to the current date 
 % every time the document gets recompiled.
@@ -217,6 +227,7 @@ pdfsubject = {doctoral thesis}
 \tableofcontents
 \listoffigures
 \listoftables
+\printacronyms
 
 % \mainmatter switches to arabic numbers for pages.
 % It also restart the page counter so content starts
@@ -236,6 +247,8 @@ pdfsubject = {doctoral thesis}
 \chapter{Proof of the Main Result}
 
 \backmatter
+\printglossary
+
 % Add the index to the table of contents. The page
 % break first makes the entry point to the index page.
 \cleardoublepage

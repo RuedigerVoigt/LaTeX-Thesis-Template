@@ -50,6 +50,7 @@ This runs the full pipeline: `pdflatex` &rarr; `makeindex` &rarr; `biber` &rarr;
 | `introduction.tex`, `analysis.tex`, `conclusion.tex` | Content chapters |
 | `tikz.tex`, `table.tex` | Example chapters for TikZ figures and tables |
 | `acronyms.tex` | Acronym definitions (`\newacronym{}`) |
+| `glossary.tex` | Glossary entries (`\newglossaryentry{}`) |
 | `example-literature.bib` | Bibliography database |
 | `figures/` | TikZ source files |
 | `img/` | Raster images |
