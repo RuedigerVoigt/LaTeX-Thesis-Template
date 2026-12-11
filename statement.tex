@@ -7,7 +7,14 @@
 \ \\
 Some universities / departments require a written statement, that everything is the student's own work. For the exact wording consult the corresponding statutes. There might even be rules for the exact place in the document.\\
 \ \\
-\today\ in Cologne\hfill Signature and Name\\
+{\DTMsetregional\today}\ in Cologne\hfill Signature and Name\\
+% The date follows the language: \DTMsetregional switches
+% \today from ISO (2026-12-31) to the style of the current
+% language, here "December 31, 2026". The braces keep this
+% to the statement. If your university wants the statement
+% in German, put the whole statement in
+% \begin{otherlanguage}{ngerman} ... \end{otherlanguage}:
+% the date then reads "31. Dezember 2026".
 % The backslash followed by a space after the command \today
 % forces an empty space between the date filled in and
 % the words afterwards.

@@ -86,6 +86,10 @@
 % more options to print out time
 % BEWARE: it is datetime2 not datetime, which is outdated.
 % provides the \DTMnow command
+% * It also makes \today print ISO dates (2026-12-31), here
+%   on the title page and in the draft watermark. Only the
+%   statement switches to the style of its language: see
+%   statement.tex.
 \usepackage[showzone=False]{datetime2}
 
 % Draft watermark: "DRAFT" and the time of the build along
