@@ -1,16 +1,20 @@
 % !TEX root = ../thesis.tex
 \begin{table}[htbp]
 \centering
-\begin{tabular}{rl} % defines the columns 
+\begin{tabular}{l S[table-format=3.2]} % defines the columns
 % and their orientation:
 % r = right
 % l = left
 % c = centered
+% S = numbers aligned on the decimal point (siunitx).
+%     table-format=3.2 reserves 3 digits before and
+%     2 after the point. Put text in an S column, such
+%     as the header, in braces.
 \toprule % needs the booktabs package
-Variable & Value\\
+Variable & {Value}\\
 \midrule % needs the booktabs package
-a & 1\\
-bb & 22\\
+a & 1.5\\
+bb & 22.25\\
 ccc & 333\\
 \bottomrule % needs the booktabs package
 \end{tabular}

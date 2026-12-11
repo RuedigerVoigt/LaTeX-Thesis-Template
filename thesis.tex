@@ -146,7 +146,14 @@
 \usepackage{longtable} % multi-page tables
 \usepackage{multirow} % join rows
 \usepackage{array}
-\usepackage{dcolumn} % align column on a delimiter
+% siunitx typesets numbers and units, for example
+% \num{-1234.5} or \qty{9.81}{\metre\per\second\squared},
+% with correct spacing and minus signs. Its column type S
+% aligns numbers on the decimal point: see
+% tables/example-tab-1.tex. It replaces the older dcolumn.
+% For a decimal comma add
+% \sisetup{output-decimal-marker={,}}
+\usepackage{siunitx}
 \usepackage{tabularx}
 
 % GRAPHICS
