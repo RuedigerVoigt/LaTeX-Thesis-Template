@@ -5,16 +5,19 @@ A LaTeX template for doctoral and master's theses based on the `book` documentcl
 ## Features
 
 - **Book documentclass** with front matter, main matter, appendix, and back matter
+- **Draft and final version** with one switch (see [below](#draft-vs-final-version)):
+  * draft: wide margin for handwritten notes, watermark with the build time on every page, index entries shown in the margin
+  * final: two-sided layout without draft marks
+- **PDF/A-2b output**, the archival format many universities require for submission
+- **Palatino** for text and matching maths (`newpxtext`, `newpxmath`)
 - **BibLaTeX with Biber** backend (authoryear citation style)
-- **Multi-language support** via babel (English, German, French)
-- **Draft mode**:
-  * watermark,
-  * timestamp on every page,
-  * and index margin annotations
-- **TikZ figures** with externalized source files and examples
-- **Index and glossary/acronyms** generation
-- **Booktabs tables** with externalized table definitions
+- **Multi-language support** via babel (English, German, French); the date in the statement follows the statement's language
+- **Glossary, acronyms and index** (`glossaries`, `imakeidx`), listed in the table of contents together with the lists of figures and tables and the bibliography
+- **Cross-references** with `cleveref`: `\cref{fig:cat}` gives "Fig. 2.1"
+- **Tables** with `booktabs`, externalized table definitions, and numbers aligned on the decimal point (`siunitx`)
+- **Figures** with examples for float placement (`[htbp]`, `[H]`, a float page with `[p]`) and TikZ (source in `figures/`, included as a pre-built PDF)
 - **Hyperref** for clickable cross-references and PDF metadata
+- **Compile scripts** for Windows and Linux/macOS that need no Perl
 
 ## Prerequisites
 
@@ -56,7 +59,7 @@ This runs the full pipeline: `pdflatex` &rarr; `biber` &rarr; `makeglossaries-li
 | `img/` | Raster images |
 | `tables/` | Externalized table definitions |
 
-## Draft vs. Production
+## Draft vs. Final Version
 
 One switch at the top of `thesis.tex` selects the version:
 
