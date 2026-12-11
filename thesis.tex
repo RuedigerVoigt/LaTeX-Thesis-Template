@@ -33,8 +33,16 @@
   \documentclass[11pt]{book}
 \fi
 
-% check if the editor's file encoding is set accordingly:
-\usepackage[utf8]{inputenc}
+% FILE ENCODING
+% * Save all files as UTF-8: check that your editor's file
+%   encoding is set accordingly.
+% * Since 2018 pdfLaTeX reads files as UTF-8 by default, so
+%   inputenc is no longer needed. Uncomment it only for a
+%   LaTeX installation older than 2018.
+%\usepackage[utf8]{inputenc}
+% * fontenc T1 is still needed: it selects fonts with
+%   accented characters, so words like "Prüfung" are
+%   hyphenated correctly and can be copied from the PDF.
 \usepackage[T1]{fontenc}
 
 % * All languages here are available, but the one named last
@@ -142,9 +150,11 @@ tablename=Tab.]{caption}
 
 
 
-% The ulem package makes it possible to underline 
-% or strike out text. The option `normalem' avoids 
-% redefinition of \emph{}.
+% The ulem package makes it possible to underline
+% or strike out text, for example \uline{} or \sout{}.
+% The option `normalem' avoids redefinition of \emph{}.
+% The template doesn't use it: remove it if you don't
+% need it.
 \usepackage[normalem]{ulem}
 
 % csquotes introduces the \enquote{} command, which
