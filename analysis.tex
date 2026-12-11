@@ -9,29 +9,71 @@
 
 \section{Images}
 
-% Option p and no other
-% => that means: put it on a page with other figures
-% Alternatives would be h (here), t (top) and b (bottom) or any
-% combination of those like [htbp].
-\begin{figure}[p]
+% The placement options tell LaTeX where a figure may go:
+% h (here), t (top of a page), b (bottom of a page) and
+% p (on a float page, see the next section). With [htbp]
+% LaTeX tries them in this order, which usually gives the
+% best result.
+\begin{figure}[htbp]
 \centering
 \includegraphics{img/Dala}
-\label{img:cat}
 \caption{My cat in 2018}
+\label{fig:cat}
 \end{figure}
 
-% creates A LOT of text between those images
-% but both have the only placement parameter p
+% creates A LOT of text
 \blindmathtrue\Blindtext\Blindtext
 
-
-
-
-\begin{figure}[p]
+% Option H comes from the float package: the figure stays
+% exactly here and is never moved. If it doesn't fit on the
+% rest of the page, LaTeX starts a new page and leaves a gap
+% at the bottom of the current one. Use it sparingly.
+\begin{figure}[H]
 \centering
 % Scale the image so it takes up 50% of the width of the text body.
 % Height is scaled accordingly.
 \includegraphics[width=0.5\textwidth]{img/toad}
-\label{img:toad}
-\caption{A toad found in the garden.}
+% The optional argument is the short text for the list of
+% figures.
+\caption[A toad found in the garden.]{A toad found in the garden. This figure is placed with the option [H]: exactly here in the text.}
+\label{fig:toad}
+\end{figure}
+
+
+\section{A Page of Figures}
+
+Figures that belong together but are mentioned in different places of the text can share one page.
+Give each of them the option \verb|[p]|: LaTeX collects them on a float page, here Figures~\ref{fig:wall}, \ref{fig:hunt} and~\ref{fig:hunting}.
+To make them fit, set the size of each image by its height.
+
+% Option p and no other
+% => that means: put it on a float page, a page with only
+%    figures and tables. LaTeX holds [p] figures back and
+%    collects them in order. It makes a float page once they
+%    fill at least half of a page (\floatpagefraction) or at
+%    \clearpage. So these three figures end up on the same
+%    page, although there is text between them.
+\begin{figure}[p]
+\centering
+\includegraphics[height=0.3\textheight]{img/2019-Dala-Mauer}
+\caption{My cat on a wall in 2019.}
+\label{fig:wall}
+\end{figure}
+
+\blindtext
+
+\begin{figure}[p]
+\centering
+\includegraphics[height=0.2\textheight]{img/2019-Dala-auf-der-Jagd}
+\caption{My cat lying in wait in the garden in 2019.}
+\label{fig:hunt}
+\end{figure}
+
+\blindtext
+
+\begin{figure}[p]
+\centering
+\includegraphics[height=0.2\textheight]{img/hunting}
+\caption{My other cat stalking on the lawn.}
+\label{fig:hunting}
 \end{figure}
