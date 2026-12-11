@@ -107,21 +107,35 @@
 % For example with \onehalfspacing.
 \usepackage{setspace}
 
-% Select a font:
-% * That should be a serif type as it is a long text 
+% FONTS
+% * That should be a serif type as it is a long text
 %   and serif is better to read than non-serif.
-%\usepackage{lmodern}
-\usepackage{palatino}
+% * newpxtext sets the text in Palatino. It also sets the
+%   sans serif font to a Helvetica clone and the monospace
+%   font to its own. Set the monospace font after it: here
+%   Courier, used for \verb and code.
+% * The matching maths font, newpxmath, follows in the MATH
+%   section, because it has to come after amsmath.
+% * For LaTeX's default look use \usepackage{lmodern}
+%   instead of these lines and of newpxmath.
+\usepackage{newpxtext}
+\renewcommand{\ttdefault}{pcr}
 
 
 % MATH
-% * You always need amsmath and amssymb.
-\usepackage{amsmath}
-\usepackage{amssymb}
+% The order matters:
+% 1. mathtools loads amsmath, the standard tools for
+%    formulas, and extends and fixes it.
+% 2. newpxmath sets formulas in Palatino style to match the
+%    text. It has to come after amsmath. It already provides
+%    all symbols of amssymb, so don't load amssymb: after
+%    newpxmath it stops with "Command \Bbbk already defined".
+% 3. Packages that build on the maths fonts, such as cancel.
+\usepackage{mathtools}
+\usepackage{newpxmath}
 % cancel strikes out terms in formulas. The template
 % doesn't use it: remove it if you don't need it.
 \usepackage{cancel}
-\usepackage{mathtools}
 
 % TABLES
 \usepackage{booktabs} % better looking tables
