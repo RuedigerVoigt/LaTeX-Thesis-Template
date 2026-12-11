@@ -275,6 +275,31 @@ pdfauthor = {Rüdiger Voigt},
 pdfsubject = {doctoral thesis}
 }
 
+% CROSS-REFERENCES
+% * cleveref puts the right name in front of a reference:
+%   \cref{fig:cat} gives "Fig. 2.1", \cref{tab:example}
+%   "Table 5.1", \cref{fig:wall,fig:hunt,fig:hunting}
+%   "Figs. 2.3 to 2.5". At the start of a sentence use
+%   \Cref, which writes the name in full: "Figure 2.1".
+% * It has to be loaded after hyperref, and before
+%   glossaries.
+% * Remove the % in front of an option to use it.
+\usepackage[
+  capitalise, % "Fig. 2.1" instead of "fig. 2.1"
+  nameinlink, % the link covers "Fig. 2.1", not only "2.1"
+%  noabbrev,  % full names everywhere: "Figure 2.1"
+%  ngerman,   % German names ("Abb. 2.1") for a thesis
+%             % in German: then also put ngerman last
+%             % in the babel options
+% By default \cref{c,a,b} sorts the references by number
+% and joins consecutive ones to a range: "Figs. 2.3 to 2.5".
+%  sort,      % sort, but no ranges: "Figs. 2.3, 2.4 and 2.5"
+%  nosort,    % keep the order as written, no ranges
+]{cleveref}
+% \crefname changes a name (singular, then plural), for
+% example "Tab. 5.1" to match the table captions:
+%\crefname{table}{Tab.}{Tabs.}
+
 % GLOSSARY AND ACRONYMS
 % * glossaries has to be loaded after hyperref.
 % * Only terms and acronyms used with \gls{} appear
